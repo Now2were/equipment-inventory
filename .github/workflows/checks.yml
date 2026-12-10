@@ -21,3 +21,25 @@ jobs:
         run: python -m unittest -v test_app test_gui
       - name: Verify SQL
         run: python verify_queries.py
+
+  mobile:
+    name: Flutter analysis and tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.2'
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Analyze Flutter
+        run: flutter analyze
+      - name: Test SQLite and inventory rules
+        run: flutter test test/store_test.dart

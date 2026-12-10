@@ -15,3 +15,10 @@ build/
 dist/
 tmp/
 Результаты проверки SQL.json
+
+# Android release artifacts and local test captures
+*.apk
+*.aab
+mobile/screenshots/
+mobile/integration_response_data.json
+mobile/driver_response_data.json
